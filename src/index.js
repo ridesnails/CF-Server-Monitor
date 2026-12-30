@@ -478,7 +478,7 @@ export default {
     const hour = now.getUTCHours();
     const minute = now.getUTCMinutes();
     
-    if (cron === '*/1 * * * *') {
+    if (['*/1 * * * *', '*/5 * * * *', '*/15 * * * *'].includes(cron)) {
       if (day === 0 && hour === 0 && minute < 5) {
         debug('[Cron] 每周日0:00-0:05表轮换期间，跳过离线节点检测');
       } else {
@@ -493,7 +493,7 @@ export default {
         await checkResourceAlerts(env, { siteSettings });
         debug('[Cron] 资源负载告警检测完成');
       }
-      // 原 `0 * * * *` 触发器的整点任务已合并到每分钟触发器中：
+      // 原 `0 * * * *` 触发器的整点任务已合并到定时触发器中：
       // Cloudflare Free 每账号只有 5 个 cron，为给 uptimeflare_worker 腾出名额而合并。
       if (minute === 0) {
         if (day === 0 && hour === 0) {

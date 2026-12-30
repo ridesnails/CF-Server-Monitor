@@ -7,10 +7,10 @@ compatibility_flags = ["nodejs_compat"]
 keep_vars = true
 
 # 定时任务配置（UTC）
-# - 每分钟：执行离线节点、资源告警；整点（minute===0）时合并执行表轮换/旧表清理/到期检测
+# - 每 5 分钟：执行离线节点、资源告警；整点（minute===0）时合并执行表轮换/旧表清理/到期检测
 # - 注意同步修改deploy和index.js scheduled函数里面的值
 [triggers]
-crons = ["*/1 * * * *"]
+crons = ["*/5 * * * *"]
 
 [assets]
 directory = "./dist"
